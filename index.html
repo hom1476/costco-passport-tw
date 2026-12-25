@@ -29,6 +29,8 @@ h2{font-size:15px;color:var(--muted);margin:18px 0 8px;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;display:flex;flex-direction:column;gap:6px}
 .card .name{font-weight:700;line-height:1.45;padding-right:34px}
+.thumb{width:100%;height:170px;object-fit:contain;background:#fff;border-radius:10px}
+.noimg{height:170px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
 .meta{color:var(--muted);font-size:12.5px;line-height:1.6}
 .badge{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:5px}
 .badge.soon{color:var(--red);border-color:var(--red)}
@@ -166,6 +168,7 @@ function render(){
     const wv=waveOf(it),left=daysLeft(wv.end),p=pct(it),key=it.code+it.wave;
     const card=document.createElement("div");card.className="card";
     card.innerHTML=`
+      ${it.image?`<img class="thumb" loading="lazy" referrerpolicy="no-referrer" alt="">`:`<div class="noimg">暫無圖片</div>`}
       <button class="heart${wish.has(key)?" on":""}" aria-label="加入想買清單">${wish.has(key)?"♥":"♡"}</button>
       <div class="name"></div>
       <div class="meta"><span class="badge">${wv.name}</span><span class="badge${left<=7?" soon":""}">${md(wv.start)}–${md(wv.end)}${left<0?"（已結束）":left===0?"（今天最後一天）":"（剩 "+left+" 天）"}</span><br>#${it.code}・${it.cat}${wv.note?"・"+wv.note:""}</div>
@@ -176,6 +179,8 @@ function render(){
       </div>
       ${it.note?`<div class="note"></div>`:""}`;
     card.querySelector(".name").textContent=it.name;
+    const img=card.querySelector(".thumb");
+    if(img){img.src=it.image;img.alt=it.name;img.onerror=()=>{const d=document.createElement("div");d.className="noimg";d.textContent="圖片載入失敗";img.replaceWith(d);};}
     if(it.note)card.querySelector(".note").textContent=it.note;
     card.querySelector(".heart").onclick=()=>{
       wish.has(key)?wish.delete(key):wish.add(key);

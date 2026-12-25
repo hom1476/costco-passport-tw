@@ -33,8 +33,29 @@ def text_of(page_html):
     t = html.unescape(t)
     return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", t))
 
-def parse_items(page_text, wave_id):
+IMG = re.compile(r'<img[^>]+(?:src|data-src|data-lazy-src)="(https?://[^"]+)"[^>]*>', re.I)
+DM_SCAN = re.compile(r"/\d{12,}_\d+\.(?:jpg|jpeg|png)$|cover|telegram|logo", re.I)
+
+def page_images(page_html):
+    """[(pos, url)] of product photos, excluding DM scan pages and banners."""
+    out = []
+    for m in IMG.finditer(page_html or ""):
+        url = html.unescape(m.group(1))
+        if "daybuy.tw" in url and "/wp-content/uploads/" in url and not DM_SCAN.search(url):
+            out.append((m.start(), url))
+    return out
+
+def image_for(page_html, images, code):
+    """Nearest product photo before the item's #code in the HTML."""
+    pos = (page_html or "").find("#" + code)
+    if pos < 0:
+        return ""
+    before = [u for p, u in images if p < pos and pos - p < 6000]
+    return before[-1] if before else ""
+
+def parse_items(page_text, wave_id, page_html=""):
     items, seen = [], set()
+    images = page_images(page_html)
     for m in ITEM.finditer(page_text):
         name = m.group("name").strip(" \n|")
         # drop leading navigation crumbs glued to the first item
@@ -53,6 +74,7 @@ def parse_items(page_text, wave_id):
             vals["discount"] = vals["original"] - vals["sale"]
         seen.add(code)
         items.append({"name": name, "code": code, "wave": wave_id,
+                      "image": image_for(page_html, images, code),
                       "note": "每公斤" if "/公斤" in rest else "", **vals})
     return items
 
@@ -90,7 +112,7 @@ def main():
     for url, title in discover_waves(fetch(INDEX)):
         page = fetch(url)
         meta = wave_meta(url, title, text_of(page))
-        parsed = parse_items(text_of(page), meta["id"])
+        parsed = parse_items(text_of(page), meta["id"], page)
         print(url, meta["name"], len(parsed), "items")
         if len(parsed) >= 5:
             waves.append(meta); items.extend(parsed)
