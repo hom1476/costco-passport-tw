@@ -5,17 +5,9 @@
   "end": "2027-02-14",
   "label": "護照期間 12/21 — 2/14"
  },
- "updated_at": "2026-12-26T01:25:00+08:00",
- "source_note": "價格整理自今購百科 Daybuy 公開懶人包（2026-12-26 讀取）；後續波段公布後由自動更新補上。實際售價與庫存以好市多賣場標示為準。",
+ "updated_at": "2026-12-26T01:44:03+08:00",
+ "source_note": "價格整理自今購百科 Daybuy 公開懶人包，每日自動更新；實際售價與庫存以好市多賣場標示為準。",
  "waves": [
-  {
-   "id": "weekday",
-   "name": "平日限定優惠",
-   "start": "2026-12-21",
-   "end": "2027-01-15",
-   "note": "週六及週日不適用",
-   "source": "https://www.daybuy.tw/costco/289918/"
-  },
   {
    "id": "wave1",
    "name": "第1檔・四週優惠",
@@ -23,656 +15,664 @@
    "end": "2027-01-17",
    "note": "",
    "source": "https://www.daybuy.tw/costco/289987/"
+  },
+  {
+   "id": "weekday",
+   "name": "平日限定優惠",
+   "start": "2026-12-21",
+   "end": "2027-01-15",
+   "note": "週六及週日不適用",
+   "source": "https://www.daybuy.tw/costco/289918/"
   }
  ],
  "items": [
   {
-   "name": "CHUNG HSIANG 中祥啵啵脆酸奶洋蔥口味",
-   "code": "160888",
-   "original": 299,
-   "discount": 60,
-   "sale": 239,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "FULI 富麗有機白米",
-   "code": "136767",
-   "original": 479,
-   "discount": 100,
-   "sale": 379,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "CANADIAN VITA 西洋蔘片",
-   "code": "153973",
-   "original": 1199,
-   "discount": 120,
-   "sale": 1079,
-   "note": "專案活動價",
-   "wave": "weekday"
-  },
-  {
-   "name": "KIBUN 紀文冷凍關東煮",
-   "code": "1133619",
-   "original": 399,
-   "discount": 80,
-   "sale": 319,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "WHIRLPOOL 惠而浦微電腦觸控式微波爐",
-   "code": "130250",
-   "original": 2999,
-   "discount": 760,
-   "sale": 2239,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "GLAD 強力保鮮膜3入",
-   "code": "350086",
-   "original": 529,
-   "discount": 110,
-   "sale": 419,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "3M 細滑牙線棒組合包",
-   "code": "227109",
-   "original": 699,
-   "discount": 144,
-   "sale": 555,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "IMABARI TOWEL JAPAN 日本今治純棉浴巾",
-   "code": "126386",
-   "original": 465,
-   "discount": 116,
-   "sale": 349,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
-   "name": "PURRELAND 倍淨豆腐砂原味",
-   "code": "121647",
-   "original": 615,
-   "discount": 130,
-   "sale": 485,
-   "note": "",
-   "wave": "weekday"
-  },
-  {
    "name": "一次購買及安裝四條相同規格米其林輪胎",
    "code": "117622",
+   "wave": "wave1",
+   "note": "",
    "original": null,
-   "discount": null,
-   "sale": null,
-   "note": "15吋省700／16-17吋省1600／18吋以上省2000",
-   "wave": "wave1"
+   "discount": 700,
+   "sale": null
   },
   {
-   "name": "TCL 65吋 MINILED 顯示器 65C6K",
+   "name": "TCL 65吋MINILED顯示器 65C6K",
    "code": "153537",
+   "wave": "wave1",
+   "note": "",
    "original": 24989,
    "discount": 5000,
-   "sale": 19989,
-   "note": "",
-   "wave": "wave1"
+   "sale": 19989
   },
   {
-   "name": "SONY BRAVIA THEATRE 3.1聲道劇院組 HT-B500",
+   "name": "SONY BRVAIA THEATRE 3.1聲道劇院組 HT-B500",
    "code": "162420",
+   "wave": "wave1",
+   "note": "",
    "original": 11799,
    "discount": 2400,
-   "sale": 9399,
-   "note": "",
-   "wave": "wave1"
+   "sale": 9399
   },
   {
    "name": "SHARP 457公升左右開五門冰箱",
    "code": "161802",
+   "wave": "wave1",
+   "note": "",
    "original": 42699,
    "discount": 8540,
-   "sale": 34159,
-   "note": "",
-   "wave": "wave1"
+   "sale": 34159
   },
   {
-   "name": "ANKER 70W急速充電器2入 白色/黑色 A121A",
-   "code": "158215",
+   "name": "158215",
+   "code": "158216",
+   "wave": "wave1",
+   "note": "",
    "original": 1399,
    "discount": 300,
-   "sale": 1099,
-   "note": "另有編號 158216",
-   "wave": "wave1"
+   "sale": 1099
   },
   {
    "name": "ALC I11 CARPLAY 車用多媒體盒",
    "code": "163031",
+   "wave": "wave1",
+   "note": "",
    "original": 5359,
    "discount": 1090,
-   "sale": 4269,
-   "note": "",
-   "wave": "wave1"
+   "sale": 4269
   },
   {
-   "name": "PHILIPS 飛利浦全自動義式咖啡機 LATTEGO奶泡系統",
+   "name": "PHILIPS 飛利浦全自動義式咖啡機 獨家LATTEGO奶泡系統",
    "code": "146253",
+   "wave": "wave1",
+   "note": "",
    "original": 16399,
    "discount": 3400,
-   "sale": 12999,
-   "note": "",
-   "wave": "wave1"
+   "sale": 12999
   },
   {
    "name": "ELECTROLUX 伊萊克斯定頻清淨除濕機",
    "code": "154926",
+   "wave": "wave1",
+   "note": "",
    "original": 12699,
    "discount": 3000,
-   "sale": 9699,
-   "note": "",
-   "wave": "wave1"
+   "sale": 9699
   },
   {
    "name": "TETSU 日本製窒化鐵製炒鍋 30公分",
    "code": "136446",
+   "wave": "wave1",
+   "note": "",
    "original": 2239,
    "discount": 500,
-   "sale": 1739,
-   "note": "",
-   "wave": "wave1"
+   "sale": 1739
   },
   {
    "name": "PHILIPS 飛利浦氣炸鍋 NA341",
    "code": "153312",
+   "wave": "wave1",
+   "note": "",
    "original": 6899,
    "discount": 1400,
-   "sale": 5499,
-   "note": "",
-   "wave": "wave1"
+   "sale": 5499
   },
   {
-   "name": "FEIT 15W LED球泡燈 白光/黃光",
-   "code": "121855",
+   "name": "121855",
+   "code": "121856",
+   "wave": "wave1",
+   "note": "",
    "original": 439,
    "discount": 100,
-   "sale": 339,
-   "note": "另有編號 121856",
-   "wave": "wave1"
+   "sale": 339
   },
   {
    "name": "LIFE COMFORT 厚絨保暖隨意毯",
    "code": "1796171",
+   "wave": "wave1",
+   "note": "",
    "original": 485,
    "discount": 116,
-   "sale": 369,
-   "note": "",
-   "wave": "wave1"
+   "sale": 369
   },
   {
    "name": "OUTDOORBASE 成人羽絨睡袋",
    "code": "150267",
+   "wave": "wave1",
+   "note": "",
    "original": 2999,
    "discount": 620,
-   "sale": 2379,
-   "note": "",
-   "wave": "wave1"
+   "sale": 2379
   },
   {
-   "name": "PAMPERS 幫寶適一級幫紙尿褲 S/M/L/XL",
-   "code": "246569",
+   "name": "246571",
+   "code": "246572",
+   "wave": "wave1",
+   "note": "",
    "original": 1349,
    "discount": 350,
-   "sale": 999,
-   "note": "編號 246569~246572",
-   "wave": "wave1"
+   "sale": 999
   },
   {
-   "name": "PAMPERS 幫寶適一級幫拉拉褲 L/XL/XXL/XXXL",
-   "code": "246573",
+   "name": "246575",
+   "code": "246576",
+   "wave": "wave1",
+   "note": "",
    "original": 1349,
    "discount": 270,
-   "sale": 1079,
-   "note": "編號 246573~246576",
-   "wave": "wave1"
+   "sale": 1079
   },
   {
    "name": "CETAPHIL 舒特膚長效潤膚霜",
    "code": "137177",
+   "wave": "wave1",
+   "note": "",
    "original": 429,
    "discount": 100,
-   "sale": 329,
-   "note": "",
-   "wave": "wave1"
+   "sale": 329
   },
   {
    "name": "AHC 瞬效保濕玻尿酸精華液",
    "code": "132775",
+   "wave": "wave1",
+   "note": "",
    "original": 769,
    "discount": 170,
-   "sale": 599,
-   "note": "",
-   "wave": "wave1"
+   "sale": 599
   },
   {
    "name": "STRIVECTIN 淡紋眼霜",
    "code": "1539240",
+   "wave": "wave1",
+   "note": "",
    "original": 1699,
    "discount": 400,
-   "sale": 1299,
-   "note": "",
-   "wave": "wave1"
+   "sale": 1299
   },
   {
    "name": "VITAL PROTEINS 膠原蛋白粉",
    "code": "1303463",
+   "wave": "wave1",
+   "note": "",
    "original": 1099,
    "discount": 240,
-   "sale": 859,
-   "note": "",
-   "wave": "wave1"
+   "sale": 859
   },
   {
    "name": "ORANGE HOUSE 橘子工坊超濃縮浴廁清潔劑",
    "code": "213346",
+   "wave": "wave1",
+   "note": "",
    "original": 419,
    "discount": 90,
-   "sale": 329,
-   "note": "",
-   "wave": "wave1"
+   "sale": 329
   },
   {
-   "name": "ARM & HAMMER 多功能小蘇打粉",
+   "name": "ARM＆HAMMER 多功能小蘇打粉",
    "code": "488431",
+   "wave": "wave1",
+   "note": "",
    "original": 319,
    "discount": 64,
-   "sale": 255,
-   "note": "",
-   "wave": "wave1"
+   "sale": 255
   },
   {
    "name": "KLIM 克寧銀養高鈣全效奶粉",
    "code": "224757",
+   "wave": "wave1",
+   "note": "",
    "original": 789,
    "discount": 160,
-   "sale": 629,
-   "note": "",
-   "wave": "wave1"
+   "sale": 629
   },
   {
    "name": "韓味不二海苔酥",
    "code": "213492",
+   "wave": "wave1",
+   "note": "",
    "original": 399,
    "discount": 80,
-   "sale": 319,
-   "note": "",
-   "wave": "wave1"
+   "sale": 319
   },
   {
    "name": "MEIJI 明治貓熊夾心餅乾組",
    "code": "189590",
+   "wave": "wave1",
+   "note": "",
    "original": 539,
    "discount": 110,
-   "sale": 429,
-   "note": "",
-   "wave": "wave1"
+   "sale": 429
   },
   {
    "name": "FERRERO ROCHER 金莎",
    "code": "14384",
+   "wave": "wave1",
+   "note": "",
    "original": 539,
    "discount": 110,
-   "sale": 429,
-   "note": "",
-   "wave": "wave1"
+   "sale": 429
   },
   {
    "name": "LONG KOW 龍口有機冬粉",
    "code": "86456",
+   "wave": "wave1",
+   "note": "",
    "original": 299,
    "discount": 60,
-   "sale": 239,
-   "note": "",
-   "wave": "wave1"
+   "sale": 239
   },
   {
    "name": "HANWHA 韓味不二鹽烤海苔",
    "code": "98701",
+   "wave": "wave1",
+   "note": "",
    "original": 399,
    "discount": 80,
-   "sale": 319,
-   "note": "",
-   "wave": "wave1"
+   "sale": 319
   },
   {
    "name": "BARISTA 西雅圖無加糖二合一咖啡",
    "code": "109399",
+   "wave": "wave1",
+   "note": "",
    "original": 749,
    "discount": 150,
-   "sale": 599,
-   "note": "",
-   "wave": "wave1"
+   "sale": 599
   },
   {
    "name": "TWININGS 早餐茶",
    "code": "85984",
+   "wave": "wave1",
+   "note": "",
    "original": 559,
    "discount": 120,
-   "sale": 439,
-   "note": "",
-   "wave": "wave1"
+   "sale": 439
   },
   {
    "name": "TWININGS 伯爵茶",
    "code": "92472",
+   "wave": "wave1",
+   "note": "",
    "original": 669,
    "discount": 140,
-   "sale": 529,
-   "note": "",
-   "wave": "wave1"
+   "sale": 529
   },
   {
    "name": "VISON 米森有機黑糖老薑茶",
    "code": "223023",
+   "wave": "wave1",
+   "note": "",
    "original": 439,
    "discount": 94,
-   "sale": 345,
-   "note": "",
-   "wave": "wave1"
+   "sale": 345
   },
   {
    "name": "GILIYUAN 有機甘栗仁",
    "code": "144760",
+   "wave": "wave1",
+   "note": "",
    "original": 329,
    "discount": 70,
-   "sale": 259,
-   "note": "",
-   "wave": "wave1"
+   "sale": 259
   },
   {
    "name": "CADINA 卡廸那95°C鮮脆薯條",
    "code": "117409",
+   "wave": "wave1",
+   "note": "",
    "original": 309,
    "discount": 64,
-   "sale": 245,
-   "note": "",
-   "wave": "wave1"
+   "sale": 245
   },
   {
    "name": "T.K FOOD 老揚鹹蛋黃餅",
    "code": "215324",
+   "wave": "wave1",
+   "note": "",
    "original": 259,
    "discount": 54,
-   "sale": 205,
-   "note": "",
-   "wave": "wave1"
+   "sale": 205
   },
   {
    "name": "SWISS MISS 香醇巧克力即溶可可粉",
    "code": "97494",
+   "wave": "wave1",
+   "note": "",
    "original": 389,
    "discount": 90,
-   "sale": 299,
-   "note": "",
-   "wave": "wave1"
+   "sale": 299
   },
   {
    "name": "LOTTE 樂天優格風味碳酸飲",
    "code": "133053",
+   "wave": "wave1",
+   "note": "",
    "original": 439,
    "discount": 90,
-   "sale": 349,
-   "note": "",
-   "wave": "wave1"
+   "sale": 349
   },
   {
    "name": "LXZ 老協珍冷凍鮮味小卷炊粉",
    "code": "141024",
+   "wave": "wave1",
+   "note": "",
    "original": 649,
    "discount": 130,
-   "sale": 519,
-   "note": "",
-   "wave": "wave1"
+   "sale": 519
   },
   {
    "name": "BINGGRAE 香蕉牛奶(保久調味乳)",
    "code": "289755",
+   "wave": "wave1",
+   "note": "",
    "original": 639,
    "discount": 130,
-   "sale": 509,
-   "note": "",
-   "wave": "wave1"
+   "sale": 509
   },
   {
    "name": "BINGGRAE 草莓牛奶(保久調味乳)",
    "code": "298720",
+   "wave": "wave1",
+   "note": "",
    "original": 639,
    "discount": 130,
-   "sale": 509,
-   "note": "",
-   "wave": "wave1"
+   "sale": 509
   },
   {
    "name": "CP 卜蜂冷凍無骨香酥雞",
    "code": "125506",
+   "wave": "wave1",
+   "note": "",
    "original": 539,
    "discount": 110,
-   "sale": 429,
-   "note": "",
-   "wave": "wave1"
+   "sale": 429
   },
   {
-   "name": "K&K 紅龍冷凍牛肉捲",
+   "name": "K＆K 紅龍冷凍牛肉捲",
    "code": "64012",
+   "wave": "wave1",
+   "note": "",
    "original": 389,
    "discount": 80,
-   "sale": 309,
-   "note": "",
-   "wave": "wave1"
+   "sale": 309
   },
   {
    "name": "AIXIA 黑缶貓主食軟包兩種口味",
    "code": "127226",
+   "wave": "wave1",
+   "note": "",
    "original": 499,
    "discount": 100,
-   "sale": 399,
-   "note": "",
-   "wave": "wave1"
+   "sale": 399
   },
   {
    "name": "MOVE FREE 益節加強型迷你錠",
    "code": "363985",
+   "wave": "wave1",
+   "note": "",
    "original": 1385,
    "discount": 280,
-   "sale": 1105,
-   "note": "",
-   "wave": "wave1"
+   "sale": 1105
   },
   {
    "name": "UKONDO 沖繩薑黃堂琥全發酵薑黃錠",
    "code": "145931",
+   "wave": "wave1",
+   "note": "",
    "original": 845,
    "discount": 170,
-   "sale": 675,
-   "note": "",
-   "wave": "wave1"
+   "sale": 675
   },
   {
    "name": "CENTRUM 善存三效順暢益生菌",
    "code": "145212",
+   "wave": "wave1",
+   "note": "",
    "original": 1299,
    "discount": 260,
-   "sale": 1039,
-   "note": "",
-   "wave": "wave1"
+   "sale": 1039
   },
   {
    "name": "CKJ 正官庄28D高麗蔘活力飲",
    "code": "86999",
+   "wave": "wave1",
+   "note": "",
    "original": 949,
    "discount": 200,
-   "sale": 749,
-   "note": "",
-   "wave": "wave1"
+   "sale": 749
   },
   {
-   "name": "NATIONAL VITA 顧可飛金盞花葉黃素+紅藻蝦紅素軟膠囊",
+   "name": "NATIONAL VITA 顧可飛黃金比例金盞花葉黃素+紅藻蝦紅素軟膠囊",
    "code": "147910",
+   "wave": "wave1",
+   "note": "",
    "original": 959,
    "discount": 200,
-   "sale": 759,
-   "note": "",
-   "wave": "wave1"
+   "sale": 759
   },
   {
    "name": "PANASONIC ENELOOP 充電器含電池組",
    "code": "176230",
+   "wave": "wave1",
+   "note": "",
    "original": 1239,
    "discount": 250,
-   "sale": 989,
-   "note": "",
-   "wave": "wave1"
+   "sale": 989
   },
   {
    "name": "KLEENEX 舒潔三層抽取式衛生紙",
    "code": "283928",
+   "wave": "wave1",
+   "note": "",
    "original": 519,
    "discount": 120,
-   "sale": 399,
-   "note": "",
-   "wave": "wave1"
+   "sale": 399
   },
   {
    "name": "BOLD 4合1洗衣膠囊 淡雅花香",
    "code": "259339",
+   "wave": "wave1",
+   "note": "",
    "original": 689,
    "discount": 140,
-   "sale": 549,
-   "note": "",
-   "wave": "wave1"
+   "sale": 549
   },
   {
    "name": "SHIH AN FARM 石安牧場醇鮮奶雞蛋布丁",
    "code": "160701",
+   "wave": "wave1",
+   "note": "",
    "original": 359,
    "discount": 70,
-   "sale": 289,
-   "note": "",
-   "wave": "wave1"
+   "sale": 289
   },
   {
    "name": "十樂豚骨拉麵",
    "code": "177996",
+   "wave": "wave1",
+   "note": "",
    "original": 259,
    "discount": 60,
-   "sale": 199,
-   "note": "",
-   "wave": "wave1"
+   "sale": 199
   },
   {
    "name": "新鮮藍莓可麗餅8入",
    "code": "145735",
+   "wave": "wave1",
+   "note": "",
    "original": 399,
    "discount": 80,
-   "sale": 319,
-   "note": "",
-   "wave": "wave1"
+   "sale": 319
   },
   {
    "name": "皮塔口袋餅9入",
    "code": "138070",
+   "wave": "wave1",
+   "note": "",
    "original": 299,
    "discount": 60,
-   "sale": 239,
-   "note": "",
-   "wave": "wave1"
+   "sale": 239
   },
   {
    "name": "ASC冷藏金目鱸魚排",
    "code": "605187",
+   "wave": "wave1",
+   "note": "每公斤",
    "original": 499,
    "discount": 100,
-   "sale": 399,
-   "note": "每公斤",
-   "wave": "wave1"
+   "sale": 399
   },
   {
    "name": "冷凍胭脂蝦仁",
    "code": "149913",
+   "wave": "wave1",
+   "note": "",
    "original": 599,
    "discount": 120,
-   "sale": 479,
-   "note": "",
-   "wave": "wave1"
+   "sale": 479
   },
   {
    "name": "台灣冷凍豬里肌火鍋片",
    "code": "103694",
+   "wave": "wave1",
+   "note": "",
    "original": null,
    "discount": 80,
-   "sale": null,
-   "note": "每公斤折80",
-   "wave": "wave1"
+   "sale": null
   },
   {
    "name": "台灣雞清胸肉真空包",
    "code": "110478",
+   "wave": "wave1",
+   "note": "每公斤",
    "original": 215,
    "discount": 45,
-   "sale": 170,
-   "note": "每公斤",
-   "wave": "wave1"
+   "sale": 170
   },
   {
    "name": "OMRON 歐姆龍電子血壓計 HEM-7600T",
    "code": "126946",
+   "wave": "wave1",
+   "note": "",
    "original": 3799,
    "discount": 800,
-   "sale": 2999,
-   "note": "",
-   "wave": "wave1"
+   "sale": 2999
   },
   {
    "name": "THE CHIVAS 起瓦士18年蘇格蘭威士忌",
    "code": "56686",
+   "wave": "wave1",
+   "note": "",
    "original": 2269,
    "discount": 470,
-   "sale": 1799,
-   "note": "",
-   "wave": "wave1"
+   "sale": 1799
   },
   {
    "name": "BAUSCH+LOMB 博士倫輕水氧奧澈矽水膠日拋隱形眼鏡",
    "code": "2117807",
+   "wave": "wave1",
+   "note": "",
    "original": 2349,
    "discount": 650,
-   "sale": 4048,
-   "note": "買二盒省650，特價為二盒",
-   "wave": "wave1"
+   "sale": 4048
   },
   {
-   "name": "ACUVUE 安視優睛漾水凝每日拋棄式隱形眼鏡系列",
-   "code": "170065",
+   "name": "2151211",
+   "code": "2151239",
+   "wave": "wave1",
+   "note": "",
    "original": 2329,
    "discount": 660,
-   "sale": 3998,
-   "note": "買二盒折660，特價為二盒；另有 2151211、2151239",
-   "wave": "wave1"
+   "sale": 3998
   },
   {
-   "name": "EVODIA OLD VINES GARNACHA 艾佛迪老藤紅葡萄酒",
+   "name": "EVODIAOLDVINESGARNACHA 艾佛迪老藤紅葡萄酒",
    "code": "93345",
+   "wave": "wave1",
+   "note": "",
    "original": 6149,
    "discount": 1344,
-   "sale": 4805,
+   "sale": 4805
+  },
+  {
+   "name": "CHUNG HSIANG 中祥啵啵脆酸奶洋蔥口味",
+   "code": "160888",
+   "wave": "weekday",
    "note": "",
-   "wave": "wave1"
+   "original": 299,
+   "discount": 60,
+   "sale": 239
+  },
+  {
+   "name": "FULI 富麗有機白米",
+   "code": "136767",
+   "wave": "weekday",
+   "note": "",
+   "original": 479,
+   "discount": 100,
+   "sale": 379
+  },
+  {
+   "name": "CANADIAN VITA 西洋蔘片",
+   "code": "153973",
+   "wave": "weekday",
+   "note": "",
+   "original": 1199,
+   "discount": 120,
+   "sale": 1079
+  },
+  {
+   "name": "KIBUN 紀文冷凍關東煮",
+   "code": "1133619",
+   "wave": "weekday",
+   "note": "",
+   "original": 399,
+   "discount": 80,
+   "sale": 319
+  },
+  {
+   "name": "WHIRLPOOL 惠而浦微電腦觸控式微波爐",
+   "code": "130250",
+   "wave": "weekday",
+   "note": "",
+   "original": 2999,
+   "discount": 760,
+   "sale": 2239
+  },
+  {
+   "name": "GLAD 強力保鮮膜3入",
+   "code": "350086",
+   "wave": "weekday",
+   "note": "",
+   "original": 529,
+   "discount": 110,
+   "sale": 419
+  },
+  {
+   "name": "3M 細滑牙線棒組合包",
+   "code": "227109",
+   "wave": "weekday",
+   "note": "",
+   "original": 699,
+   "discount": 144,
+   "sale": 555
+  },
+  {
+   "name": "IMABARI TOWEL JAPAN 日本今治純棉浴巾",
+   "code": "126386",
+   "wave": "weekday",
+   "note": "",
+   "original": 465,
+   "discount": 116,
+   "sale": 349
+  },
+  {
+   "name": "PURRELAND 倍淨豆腐砂原味",
+   "code": "121647",
+   "wave": "weekday",
+   "note": "",
+   "original": 615,
+   "discount": 130,
+   "sale": 485
   }
  ]
 }
