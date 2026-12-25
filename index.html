@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>好市多優惠護照電子版｜賣場特價</title>
+<meta name="description" content="好市多優惠護照電子版：波段篩選、搜尋、分類、想買清單，買之前先查這件會不會下週特價。">
+<style>
+:root{--bg:#101418;--card:#1a2129;--card2:#222b36;--text:#eef3f8;--muted:#9fb0c0;--accent:#ffb02e;--red:#ff5d5d;--green:#3ddc97;--line:#2c3744;--chip:#232e3a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:16px 14px 60px}
+header h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--muted);font-size:14px;line-height:1.6}
+.sub b{color:var(--accent)}
+.toolbar{display:flex;gap:8px;align-items:center;margin:14px 0 4px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--accent);color:#1a1200;border:0;border-radius:10px;padding:9px 16px;font-weight:700}
+.btn:disabled{opacity:.55}
+.updated{color:var(--muted);font-size:13px}
+h2{font-size:15px;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;background:var(--chip);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px}
+.chip small{color:var(--muted);margin-left:4px}
+.chip.on{background:var(--accent);color:#1a1200;border-color:var(--accent);font-weight:700}
+.chip.on small{color:#5a4300}
+.searchrow{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px 14px;font-size:16px}
+.searchrow select{background:var(--card);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;display:flex;flex-direction:column;gap:6px}
+.card .name{font-weight:700;line-height:1.45;padding-right:34px}
+.meta{color:var(--muted);font-size:12.5px;line-height:1.6}
+.badge{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin-right:5px}
+.badge.soon{color:var(--red);border-color:var(--red)}
+.price{margin-top:auto;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sale{font-size:24px;font-weight:800;color:var(--accent)}
+.orig{color:var(--muted);text-decoration:line-through}
+.save{color:var(--green);font-weight:700;font-size:14px}
+.heart{position:absolute;top:10px;right:10px;background:none;border:0;font-size:22px;line-height:1;color:#5b6b7c;padding:4px}
+.heart.on{color:var(--red)}
+.note{color:var(--muted);font-size:12.5px}
+.empty{color:var(--muted);text-align:center;padding:44px 0}
+footer{color:var(--muted);font-size:12.5px;line-height:1.8;margin-top:34px;border-top:1px solid var(--line);padding-top:14px}
+footer a{color:var(--accent)}
+.wishbar{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px;display:none;font-size:14.5px;line-height:1.7}
+.wishbar b{color:var(--green)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>賣場特價</h1>
+  <div class="sub" id="summary">載入中…</div>
+  <div class="toolbar">
+    <button class="btn" id="refresh">更新清單</button>
+    <span class="updated" id="updated"></span>
+  </div>
+  <div class="wishbar" id="wishbar"></div>
+</header>
+
+<h2>波段</h2>
+<div class="chips" id="waves"></div>
+
+<div class="searchrow">
+  <input id="q" type="search" placeholder="搜尋商品／分類／波段／編號">
+  <select id="sort">
+    <option value="wave">波段順序</option>
+    <option value="pct">折扣 % 高→低</option>
+    <option value="save">省金額 高→低</option>
+    <option value="price">特價 低→高</option>
+    <option value="end">即將到期先看</option>
+  </select>
+</div>
+
+<h2>分類</h2>
+<div class="chips" id="cats"></div>
+
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>沒有符合的商品，換個關鍵字或分類試試。</div>
+
+<footer id="foot"></footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let DATA=null, waveFilter="all", catFilter="all";
+let wish=new Set(JSON.parse(localStorage.getItem("costco-wish")||"[]"));
+
+const CATS=[
+ ["食品飲品",/餅|茶|咖啡|奶|海苔|冬粉|薯條|拉麵|可麗餅|口袋餅|蝦|魚|雞|豬|牛肉|金莎|甘栗|可可|碳酸|炊粉|布丁|米|關東煮|威士忌|葡萄酒|零食|食品/],
+ ["健康美容",/潤膚|精華|眼霜|膠原|益生菌|葉黃素|薑黃|蔘|牙線|隱形眼鏡|血壓|益節|奶粉|紙尿褲|拉拉褲/],
+ ["家電3C",/顯示器|劇院|冰箱|充電器|CARPLAY|咖啡機|除濕|氣炸鍋|微波爐|LED|電池|輪胎/],
+ ["居家廚房",/炒鍋|保鮮膜|浴巾|毯|睡袋|清潔|小蘇打|衛生紙|洗衣/],
+ ["寵物",/貓|豆腐砂|狗/],
+];
+function catOf(name){for(const[c,re]of CATS)if(re.test(name))return c;return"其他";}
+function pct(it){return it.original&&it.discount?Math.round(it.discount/it.original*100):null;}
+function fmt(n){return n==null?"—":n.toLocaleString("zh-TW");}
+function waveOf(it){return DATA.waves.find(w=>w.id===it.wave);}
+function md(d){const[,m,dd]=d.split("-");return (+m)+"/"+(+dd);}
+function daysLeft(end){const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(end+"T00:00:00")-t)/864e5);}
+
+async function load(bust){
+  const r=await fetch("data.json"+(bust?"?t="+Date.now():""),{cache:bust?"no-store":"default"});
+  if(!r.ok)throw new Error("data.json "+r.status);
+  DATA=await r.json();
+  DATA.items.forEach(it=>it.cat=catOf(it.name));
+  renderHead();renderChips();render();
+}
+function renderHead(){
+  const maxPct=Math.max(...DATA.items.map(it=>pct(it)||0));
+  $("#summary").innerHTML=`優惠護照共 <b>${DATA.waves.length} 個波段、${DATA.items.length} 樣賣場優惠</b>，最高省 <b>${maxPct}%</b><br>${DATA.period.label}・買之前先查：這件是不是下週就特價？`;
+  const u=new Date(DATA.updated_at);
+  $("#updated").textContent="已更新 "+u.toLocaleString("zh-TW",{year:"numeric",month:"long",day:"numeric",hour:"numeric",minute:"2-digit"});
+  $("#foot").innerHTML=DATA.source_note+
+   `<br>資料來源：`+DATA.waves.map(w=>`<a href="${w.source}" target="_blank" rel="noopener">${w.name}</a>`).join("、")+
+   `<br>功能靈感來自 Threads <a href="https://www.threads.com/@moomin.dad/post/DhX8JiSD5o7" target="_blank" rel="noopener">@moomin.dad</a> 分享的電子版優惠護照做法，本頁為重新實作。想買清單只存在你自己的瀏覽器，不會上傳。`;
+}
+function chip(label,count,on,fn){
+  const b=document.createElement("button");b.className="chip"+(on?" on":"");
+  b.innerHTML=label+`<small>${count}</small>`;b.onclick=fn;return b;
+}
+function renderChips(){
+  const w=$("#waves");w.innerHTML="";
+  w.append(chip("全部波段",DATA.items.length,waveFilter==="all",()=>{waveFilter="all";renderChips();render();}));
+  for(const wv of DATA.waves){
+    const n=DATA.items.filter(i=>i.wave===wv.id).length;
+    w.append(chip(`${wv.name} ${md(wv.start)}–${md(wv.end)}`,n,waveFilter===wv.id,()=>{waveFilter=wv.id;renderChips();render();}));
+  }
+  const c=$("#cats");c.innerHTML="";
+  c.append(chip("♥ 想買",wish.size,catFilter==="wish",()=>{catFilter="wish";renderChips();render();}));
+  c.append(chip("全部",DATA.items.length,catFilter==="all",()=>{catFilter="all";renderChips();render();}));
+  for(const name of [...CATS.map(x=>x[0]),"其他"]){
+    const n=DATA.items.filter(i=>i.cat===name).length;
+    if(n)c.append(chip(name,n,catFilter===name,()=>{catFilter=name;renderChips();render();}));
+  }
+  renderWishBar();
+}
+function renderWishBar(){
+  const bar=$("#wishbar");
+  const items=DATA.items.filter(i=>wish.has(i.code+i.wave));
+  if(!items.length){bar.style.display="none";return;}
+  const total=items.reduce((s,i)=>s+(i.sale||0),0);
+  const saved=items.reduce((s,i)=>s+(i.discount||0),0);
+  bar.style.display="block";
+  bar.innerHTML=`♥ 想買清單 ${items.length} 樣，特價合計 <b>$${fmt(total)}</b>，共省 <b>$${fmt(saved)}</b>（買二盒／每公斤品項以標示為準）`;
+}
+function render(){
+  const q=$("#q").value.trim().toLowerCase();
+  let items=DATA.items.filter(it=>{
+    if(waveFilter!=="all"&&it.wave!==waveFilter)return false;
+    if(catFilter==="wish"&&!wish.has(it.code+it.wave))return false;
+    if(catFilter!=="all"&&catFilter!=="wish"&&it.cat!==catFilter)return false;
+    if(q){const wv=waveOf(it);const hay=(it.name+" "+it.code+" "+it.cat+" "+wv.name).toLowerCase();
+      if(!q.split(/\s+/).every(k=>hay.includes(k)))return false;}
+    return true;
+  });
+  const s=$("#sort").value;
+  if(s==="pct")items.sort((a,b)=>(pct(b)||0)-(pct(a)||0));
+  if(s==="save")items.sort((a,b)=>(b.discount||0)-(a.discount||0));
+  if(s==="price")items.sort((a,b)=>(a.sale??1e12)-(b.sale??1e12));
+  if(s==="end")items.sort((a,b)=>waveOf(a).end.localeCompare(waveOf(b).end));
+  const g=$("#grid");g.innerHTML="";
+  $("#empty").hidden=items.length>0;
+  for(const it of items){
+    const wv=waveOf(it),left=daysLeft(wv.end),p=pct(it),key=it.code+it.wave;
+    const card=document.createElement("div");card.className="card";
+    card.innerHTML=`
+      <button class="heart${wish.has(key)?" on":""}" aria-label="加入想買清單">${wish.has(key)?"♥":"♡"}</button>
+      <div class="name"></div>
+      <div class="meta"><span class="badge">${wv.name}</span><span class="badge${left<=7?" soon":""}">${md(wv.start)}–${md(wv.end)}${left<0?"（已結束）":left===0?"（今天最後一天）":"（剩 "+left+" 天）"}</span><br>#${it.code}・${it.cat}${wv.note?"・"+wv.note:""}</div>
+      <div class="price">
+        ${it.sale!=null?`<span class="sale">$${fmt(it.sale)}</span>`:""}
+        ${it.original!=null&&it.sale!=null?`<span class="orig">$${fmt(it.original)}</span>`:""}
+        ${it.discount!=null?`<span class="save">省 $${fmt(it.discount)}${p?"（"+p+"%）":""}</span>`:""}
+      </div>
+      ${it.note?`<div class="note"></div>`:""}`;
+    card.querySelector(".name").textContent=it.name;
+    if(it.note)card.querySelector(".note").textContent=it.note;
+    card.querySelector(".heart").onclick=()=>{
+      wish.has(key)?wish.delete(key):wish.add(key);
+      localStorage.setItem("costco-wish",JSON.stringify([...wish]));
+      renderChips();render();
+    };
+    g.append(card);
+  }
+}
+$("#q").addEventListener("input",render);
+$("#sort").addEventListener("change",render);
+$("#refresh").onclick=async e=>{
+  e.target.disabled=true;e.target.textContent="更新中…";
+  try{await load(true);e.target.textContent="已更新 ✓";}
+  catch(err){e.target.textContent="更新失敗，再試一次";}
+  setTimeout(()=>{e.target.disabled=false;e.target.textContent="更新清單";},1600);
+};
+load(false).catch(()=>{$("#summary").textContent="清單載入失敗，請重新整理頁面。";});
+</script>
+</body>
+</html>
