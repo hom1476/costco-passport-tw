@@ -45,17 +45,10 @@ def page_images(page_html):
             out.append((m.start(), url))
     return out
 
-def image_for(page_html, images, code):
-    """Nearest product photo before the item's #code in the HTML."""
-    pos = (page_html or "").find("#" + code)
-    if pos < 0:
-        return ""
-    before = [u for p, u in images if p < pos and pos - p < 6000]
-    return before[-1] if before else ""
-
 def parse_items(page_text, wave_id, page_html=""):
     items, seen = [], set()
     images = page_images(page_html)
+    cursor = 0  # HTML offset after the previous item; photos must fall after it
     for m in ITEM.finditer(page_text):
         name = m.group("name").strip(" \n|")
         # drop leading navigation crumbs glued to the first item
@@ -73,8 +66,14 @@ def parse_items(page_text, wave_id, page_html=""):
         if vals["discount"] is None and vals["original"] and vals["sale"]:
             vals["discount"] = vals["original"] - vals["sale"]
         seen.add(code)
+        pos = page_html.find("#" + code, cursor) if page_html else -1
+        image = ""
+        if pos >= 0:
+            between = [u for p, u in images if cursor <= p < pos]
+            image = between[-1] if between else ""
+            cursor = pos
         items.append({"name": name, "code": code, "wave": wave_id,
-                      "image": image_for(page_html, images, code),
+                      "image": image,
                       "note": "每公斤" if "/公斤" in rest else "", **vals})
     return items
 
