@@ -54,7 +54,7 @@ def parse_items(page_text, wave_id, page_html=""):
         # drop leading navigation crumbs glued to the first item
         name = re.split(r"\n", name)[-1].strip()
         code = m.group("code")
-        if len(name) < 3 or code in seen or "優惠" in name and "原價" not in m.group("rest"):
+        if len(name) < 3 or name.isdigit() or code in seen or "優惠" in name and "原價" not in m.group("rest"):
             continue
         rest = m.group("rest")
         vals = {}
