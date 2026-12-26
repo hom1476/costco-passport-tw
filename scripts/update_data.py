@@ -14,7 +14,7 @@ INDEX = "https://www.daybuy.tw/costco/promotions/"
 UA = {"User-Agent": "costco-passport-tw/1.0 (personal deal list; daily refresh)"}
 TAG = re.compile(r"<[^>]+>")
 ITEM = re.compile(
-    r"(?P<name>[^#\n]{2,80}?)\s*#(?P<code>\d{4,8})\b(?P<rest>[^#]{0,220}?)(?=(?:[^\n#]{2,80}?\s*#\d{4,8}\b)|$)",
+    r"(?P<name>[^#\n]{2,80}?)\s*#(?P<code>\d{4,8})\b(?:\s*#\d{4,8}\b)*(?P<rest>[^#]{0,220}?)(?=(?:[^\n#]{2,80}?\s*#\d{4,8}\b)|$)",
     re.S)
 PRICE = {
     "original": re.compile(r"原價[:：]?\s*([\d,]+)\s*元"),
