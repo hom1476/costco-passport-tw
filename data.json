@@ -5,7 +5,7 @@
   "end": "2027-02-14",
   "label": "護照期間 12/21 — 2/14"
  },
- "updated_at": "2026-12-26T01:47:10+08:00",
+ "updated_at": "2026-12-26T12:36:16+08:00",
  "source_note": "價格整理自今購百科 Daybuy 公開懶人包，每日自動更新；實際售價與庫存以好市多賣場標示為準。",
  "waves": [
   {
@@ -67,6 +67,16 @@
    "sale": 34159
   },
   {
+   "name": "ANKER 70W急速充電器2入 白色/黑色 A121A",
+   "code": "158215",
+   "wave": "wave1",
+   "image": "https://static.daybuy.tw/wp-content/uploads/2026/04/20260427_025300201_iOS.jpg",
+   "note": "",
+   "original": 1399,
+   "discount": 300,
+   "sale": 1099
+  },
+  {
    "name": "ALC I11 CARPLAY 車用多媒體盒",
    "code": "163031",
    "wave": "wave1",
@@ -117,6 +127,16 @@
    "sale": 5499
   },
   {
+   "name": "FEIT 15W LED球泡燈 白光/黃光",
+   "code": "121855",
+   "wave": "wave1",
+   "image": "https://static.daybuy.tw/wp-content/uploads/2021/05/IMG_4854.jpeg",
+   "note": "",
+   "original": 439,
+   "discount": 100,
+   "sale": 339
+  },
+  {
    "name": "LIFE COMFORT 厚絨保暖隨意毯",
    "code": "1796171",
    "wave": "wave1",
@@ -135,6 +155,26 @@
    "original": 2999,
    "discount": 620,
    "sale": 2379
+  },
+  {
+   "name": "PAMPERS 幫寶適一級幫紙尿褲 S M L XL",
+   "code": "246569",
+   "wave": "wave1",
+   "image": "https://static.daybuy.tw/wp-content/uploads/2026/06/20260610_012541634_iOS.jpg",
+   "note": "",
+   "original": 1349,
+   "discount": 350,
+   "sale": 999
+  },
+  {
+   "name": "PAMPERS 幫寶適一級幫拉拉褲 L XL XXL XXXL",
+   "code": "246573",
+   "wave": "wave1",
+   "image": "https://static.daybuy.tw/wp-content/uploads/2026/06/S__85942275.jpg",
+   "note": "",
+   "original": 1349,
+   "discount": 270,
+   "sale": 1079
   },
   {
    "name": "CETAPHIL 舒特膚長效潤膚霜",
@@ -595,6 +635,16 @@
    "original": 2349,
    "discount": 650,
    "sale": 4048
+  },
+  {
+   "name": "ACUVUE 安視優睛漾水凝每日拋棄式隱形眼鏡系列",
+   "code": "170065",
+   "wave": "wave1",
+   "image": "https://static.daybuy.tw/wp-content/uploads/2021/03/IMG_9557.jpeg",
+   "note": "",
+   "original": 2329,
+   "discount": 660,
+   "sale": 3998
   },
   {
    "name": "EVODIAOLDVINESGARNACHA 艾佛迪老藤紅葡萄酒",
